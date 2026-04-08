@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results Reports - Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="/css/enterprise-theme.css">
+</head>
+<body>
+  <nav class="navbar-enterprise navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/admin/dashboard"><i class="bi bi-mortarboard-fill me-2"></i>Admin Portal</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="/admin/dashboard"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/students"><i class="bi bi-people me-1"></i>Students</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/staff"><i class="bi bi-person-badge me-1"></i>Staff</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/courses"><i class="bi bi-book me-1"></i>Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/timetable"><i class="bi bi-calendar-week me-1"></i>Timetable</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/exams"><i class="bi bi-journal-check me-1"></i>Exams</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/fees"><i class="bi bi-cash-coin me-1"></i>Fees</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/notifications"><i class="bi bi-bell me-1"></i>Notifications</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown"><i class="bi bi-bar-chart me-1"></i>Reports</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/admin/attendance-reports"><i class="bi bi-bar-chart me-2"></i>Attendance Reports</a></li>
+              <li><a class="dropdown-item active" href="/admin/results-reports"><i class="bi bi-trophy me-2"></i>Results Reports</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="/admin/settings"><i class="bi bi-gear me-1"></i>Settings</a></li>
+          <li class="nav-item"><a class="nav-link" href="/logout"><i class="bi bi-box-arrow-right me-1"></i>Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-enterprise">
+    <div class="page-header-enterprise">
+      <h1>Results Reports</h1>
+      <p>View and analyze exam results</p>
+    </div>
+
+    <div class="row mt-4">
+      <div class="col-md-12">
+        <div class="card-enterprise">
+          <div class="card-enterprise-header">
+            <i class="bi bi-funnel"></i> Filter Reports
+          </div>
+          <div class="card-body">
+            <form id="filterForm" class="row g-3 form-enterprise">
+              <div class="col-md-4">
+                <label for="courseFilter" class="form-label">Course</label>
+                <select class="form-select" id="courseFilter">
+                  <option value="">All Courses</option>
+                  <option value="101">CS101 – Introduction to Programming</option>
+                  <option value="102">CS201 – Data Structures</option>
+                  <option value="103">CS301 – Database Management Systems</option>
+                  <option value="104">MATH201 – Discrete Mathematics</option>
+                </select>
+              </div>
+              
+              <div class="col-md-4">
+                <label for="examFilter" class="form-label">Exam</label>
+                <select class="form-select" id="examFilter">
+                  <option value="">All Exams</option>
+                  <option value="midterm">Mid-Term Exam</option>
+                  <option value="final">Final Exam</option>
+                </select>
+              </div>
+              
+              <div class="col-md-4">
+                <label class="form-label">&nbsp;</label>
+                <button type="submit" class="btn-enterprise btn-enterprise-primary w-100">Generate Report</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-4">
+      <div class="col-md-3">
+        <div class="stat-card-enterprise" style="border-left-color: var(--success);">
+          <div class="stat-label">Average Marks</div>
+          <div class="stat-value" id="avgMarks" style="color: var(--success);">0</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card-enterprise" style="border-left-color: var(--accent);">
+          <div class="stat-label">Highest Marks</div>
+          <div class="stat-value" id="highestMarks" style="color: var(--accent);">0</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card-enterprise" style="border-left-color: var(--warning);">
+          <div class="stat-label">Lowest Marks</div>
+          <div class="stat-value" id="lowestMarks" style="color: var(--warning);">0</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card-enterprise" style="border-left-color: var(--info);">
+          <div class="stat-label">Pass Rate</div>
+          <div class="stat-value" id="passRate" style="color: var(--info);">0%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-enterprise mt-4">
+      <div class="card-enterprise-header">
+        <i class="bi bi-table"></i> Results Records
+      </div>
+      <div class="table-responsive">
+        <table class="table-enterprise">
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Student Name</th>
+              <th>Course</th>
+              <th>Exam</th>
+              <th>Marks</th>
+              <th>Grade</th>
+            </tr>
+          </thead>
+          <tbody id="resultsTable">
+            <tr><td colspan="6" class="text-center py-3 text-muted">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/admin-results.js"></script>
+</body>
+</html>
